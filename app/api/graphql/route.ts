@@ -31,6 +31,8 @@ const schema = createSchema({
       crearUsuario(nombre: String!, correo: String!, telefono: String): Usuario!
       crearCita(usuarioId: ID!, fecha: String!, motivo: String!): Cita!
       cambiarEstadoCita(id: ID!, estado: String!): Cita!
+      eliminarCita(id: ID!): Cita!
+      editarMotivoCita(id: ID!, motivo: String!): Cita!
     }
   `,
   resolvers: {
@@ -116,6 +118,23 @@ const schema = createSchema({
           data: { estado: args.estado },
           include: { usuario: true },
         }),
+      eliminarCita: (
+       _parent,
+       args: { id: string }
+       ) =>
+        prisma.cita.delete({
+          where: { id: Number(args.id) },
+          include: { usuario: true },
+  }),  
+  editarMotivoCita: (
+  _parent,
+  args: { id: string; motivo: string }
+) =>
+  prisma.cita.update({
+    where: { id: Number(args.id) },
+    data: { motivo: args.motivo },
+    include: { usuario: true },
+  }),
     },
   },
 });
